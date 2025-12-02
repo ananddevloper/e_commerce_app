@@ -14,7 +14,7 @@ class OnlineShoping extends StatefulWidget {
 
 class _OnlineShopingState extends State<OnlineShoping> {
   List products = [];
-  
+
   VoidCallback? get _incrementCounter => null;
   void productsAbouts() async {
     Uri uri = Uri.parse('https://fakestoreapi.com/products');
@@ -111,12 +111,9 @@ class _OnlineShopingState extends State<OnlineShoping> {
       floatingActionButton: InkWell(
         onTap: () {
           Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                AddNewProducts(),
-                          ),
-                        );
+            context,
+            MaterialPageRoute(builder: (context) => AddNewProducts()),
+          );
         },
         child: FloatingActionButton(
           onPressed: _incrementCounter,

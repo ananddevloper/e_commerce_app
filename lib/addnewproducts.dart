@@ -10,6 +10,7 @@ class AddNewProducts extends StatefulWidget {
 }
 
 class _AddNewProductsState extends State<AddNewProducts> {
+  bool isLoading = false;
   // Step 1: Controllers
   final idController = TextEditingController();
   final titleController = TextEditingController();
@@ -71,6 +72,7 @@ class _AddNewProductsState extends State<AddNewProducts> {
 
   @override
   Widget build(BuildContext context) {
+    isLoading = true;
     return Scaffold(
       appBar: AppBar(
         title: Center(

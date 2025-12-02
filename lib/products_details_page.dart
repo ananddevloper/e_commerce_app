@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:e_commerce_app/order_page.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
@@ -13,6 +12,7 @@ class productDetails extends StatefulWidget {
 
 class _productDetailsState extends State<productDetails> {
   bool isIncart = false;
+  bool isLoading = true;
 
   GestureTapCallback? get _toggleCart => null;
 
@@ -27,7 +27,7 @@ class _productDetailsState extends State<productDetails> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          isIncart ? 'Products added Succssfully':'See here Product Details',
+          isIncart ? 'Products added Succssfully' : 'See here Product Details',
         ),
         duration: const Duration(seconds: 2),
       ),
@@ -44,7 +44,7 @@ class _productDetailsState extends State<productDetails> {
   @override
   Widget build(BuildContext context) {
     final data = widget.fullDetails;
-
+    isLoading = false;
     return Scaffold(
       appBar: AppBar(
         title: Center(
@@ -53,7 +53,6 @@ class _productDetailsState extends State<productDetails> {
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
         ),
-        
       ),
 
       body: Padding(
