@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:e_commerce_app/addnewproducts.dart';
 import 'package:e_commerce_app/order_page.dart';
 import 'package:e_commerce_app/products_details_page.dart';
 import 'package:flutter/material.dart';
@@ -13,13 +14,15 @@ class OnlineShoping extends StatefulWidget {
 
 class _OnlineShopingState extends State<OnlineShoping> {
   List products = [];
+  
+  VoidCallback? get _incrementCounter => null;
   void productsAbouts() async {
     Uri uri = Uri.parse('https://fakestoreapi.com/products');
     print(uri);
     Response response = await get(uri);
     if (response.statusCode == 200) {
       List data = jsonDecode(response.body);
-      
+
       setState(() {
         products = data;
       });
@@ -48,11 +51,14 @@ class _OnlineShopingState extends State<OnlineShoping> {
         ),
         actions: [
           InkWell(
-            onTap: (){
-              Navigator.push(context, MaterialPageRoute(
-                builder:(context) => const OrderPage(),));
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const OrderPage()),
+              );
             },
-            child: Icon(Icons.shopping_cart)),
+            child: Icon(Icons.shopping_cart),
+          ),
           SizedBox(width: 16),
           Icon(Icons.more_vert),
           SizedBox(width: 8),
@@ -100,6 +106,22 @@ class _OnlineShopingState extends State<OnlineShoping> {
               ),
             ],
           ),
+        ),
+      ),
+      floatingActionButton: InkWell(
+        onTap: () {
+          Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                AddNewProducts(),
+                          ),
+                        );
+        },
+        child: FloatingActionButton(
+          onPressed: _incrementCounter,
+          tooltip: 'Increment',
+          child: Center(child: Text('Add +')),
         ),
       ),
     );
